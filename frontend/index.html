@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeoRisk Sơn La | WebGIS Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <div class="brand-badge">PiTA · Sơn La</div>
+          <h1>GeoRisk Sơn La</h1>
+          <p>
+            WebGIS mẫu để quan sát một khu vực, chạy suy luận trên vùng quan tâm và hiển thị vùng nguy cơ trực tiếp
+            trên bản đồ.
+          </p>
+          <div id="model-inline" class="inline-model">Model: GeoRisk Demo Bundle</div>
+          <div id="data-mode-inline" class="inline-note"></div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">Dự báo / AOI</div>
+          <div class="button-stack">
+            <button id="btn-demo" class="primary">Chạy AOI mẫu</button>
+            <button id="btn-draw" class="secondary">Vẽ AOI trên bản đồ</button>
+            <button id="btn-viewport" class="secondary">Dự báo theo khung nhìn hiện tại</button>
+            <button id="btn-clear" class="ghost">Xóa kết quả hiện tại</button>
+          </div>
+          <div class="hint">
+            Khi không ở chế độ vẽ AOI, bấm lên bản đồ để xem chi tiết một điểm: kinh độ, vĩ độ, xác suất dự báo
+            và các yếu tố đầu vào tại điểm đó.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Kết quả dự báo AOI</div>
+          <div id="prediction-card" class="metric-grid"></div>
+          <div id="prediction-meta" class="meta-block"></div>
+          <div id="class-area-list" class="class-area-list"></div>
+          <div id="output-links" class="output-links"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Điểm đang xem</div>
+          <div id="cursor-readout" class="cursor-readout">Con trỏ: ---, ---</div>
+          <div id="point-summary" class="metric-grid"></div>
+          <div id="point-location" class="meta-block"></div>
+          <div id="point-factors" class="factor-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Lớp GIS và ảnh public</div>
+          <div class="form-grid">
+            <label class="select-wrap">
+              <span>Basemap</span>
+              <select id="basemap-select">
+                <option value="satellite">Satellite</option>
+                <option value="topo">Topo</option>
+                <option value="street">Street</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span>Ảnh public</span>
+              <select id="public-layer-select">
+                <option value="none">Không dùng</option>
+                <option value="gibs_modis_truecolor">NASA GIBS MODIS True Color</option>
+                <option value="gibs_viirs_truecolor">NASA GIBS VIIRS NOAA-20 True Color</option>
+              </select>
+            </label>
+
+            <label class="select-wrap">
+              <span>Ngày lớp public</span>
+              <input id="public-date" type="date" />
+            </label>
+
+            <label class="select-wrap">
+              <span>Độ mờ lớp public</span>
+              <input id="public-opacity" type="range" min="0" max="100" value="65" />
+            </label>
+          </div>
+
+          <div class="button-stack slim">
+            <button id="btn-apply-public" class="secondary">Cập nhật lớp public</button>
+            <button id="btn-points" class="secondary">Bật / tắt lớp đối chiếu</button>
+            <button id="btn-reset" class="secondary">Reset góc nhìn</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Bộ test / Upload</div>
+          <div class="hint">
+            Ảnh JPG/PNG chỉ dùng để xem tham chiếu. Mô hình hiện tại không dự báo trực tiếp từ một ảnh đơn lẻ.
+            Muốn suy luận đúng cần đủ bộ raster yếu tố phù hợp với feature set của model.
+          </div>
+          <div class="upload-row">
+            <input id="test-asset-file" type="file" />
+            <button id="btn-upload-asset" class="secondary">Upload vào thư mục test</button>
+          </div>
+          <div id="test-asset-note" class="meta-block"></div>
+          <div id="test-asset-list" class="asset-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">Chức năng hiện có</div>
+          <ul class="feature-list">
+            <li>Xem toàn khu vực Sơn La trên bản đồ toàn màn hình.</li>
+            <li>Giữ sẵn lớp đối chiếu; dữ liệu lịch sử gốc không được công bố trong demo.</li>
+            <li>Chạy dự báo trên AOI mẫu, AOI vẽ tay hoặc khung nhìn hiện tại.</li>
+            <li>Overlay xác suất nguy cơ và polygon cảnh báo mức High / Very High.</li>
+            <li>Nhận diện điểm bấm trực tiếp trên bản đồ bằng tọa độ và xác suất dự báo.</li>
+            <li>Tích hợp lớp ảnh vệ tinh public để tăng giá trị trình diễn GIS.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="map-wrapper">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">Landslide Prediction Portal</div>
+            <div class="headline">Quan sát toàn khu vực núi Sơn La và kiểm tra nhanh vị trí có nguy cơ sạt lở</div>
+          </div>
+          <div class="topbar-actions">
+            <div id="status-pill" class="status-pill idle">Sẵn sàng</div>
+          </div>
+        </header>
+
+        <div id="map"></div>
+
+        <div class="legend-card">
+          <div class="panel-title">Thang cảnh báo</div>
+          <div class="legend-row"><span class="legend-chip very-high"></span> Very High</div>
+          <div class="legend-row"><span class="legend-chip high"></span> High</div>
+          <div class="legend-row"><span class="legend-chip moderate"></span> Moderate</div>
+          <div class="legend-row"><span class="legend-chip low"></span> Low</div>
+          <div class="legend-row"><span class="legend-chip very-low"></span> Very Low</div>
+        </div>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@5.12.0/dist/maplibre-gl.js"></script>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

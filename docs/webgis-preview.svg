@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">GeoRisk Sơn La WebGIS</title><desc id="desc">Minh hoạ giao diện bản đồ với vùng AOI và lớp nguy cơ.</desc>
+  <defs><linearGradient id="bg" x1="0" x2="1"><stop stop-color="#15233a"/><stop offset="1" stop-color="#243f4b"/></linearGradient><pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0H0V52" fill="none" stroke="#9bc2b1" stroke-opacity=".18"/></pattern></defs>
+  <rect width="1200" height="540" fill="url(#bg)"/><rect x="370" width="830" height="540" fill="url(#grid)"/>
+  <rect x="24" y="24" width="320" height="492" rx="22" fill="#f8fafc"/>
+  <text x="55" y="78" fill="#113554" font-family="Arial" font-size="18" font-weight="700">PiTA · SƠN LA</text><text x="55" y="120" fill="#102a43" font-family="Arial" font-size="30" font-weight="700">GeoRisk Sơn La</text>
+  <text x="55" y="158" fill="#52606d" font-family="Arial" font-size="16">WebGIS demo dự báo theo AOI</text>
+  <rect x="55" y="190" width="258" height="48" rx="9" fill="#0f766e"/><text x="84" y="221" fill="white" font-family="Arial" font-size="16" font-weight="700">Chạy AOI mẫu</text>
+  <rect x="55" y="260" width="258" height="102" rx="12" fill="#e9f5ef"/><text x="74" y="291" fill="#11423b" font-family="Arial" font-size="16" font-weight="700">Kết quả dự báo AOI</text><text x="74" y="325" fill="#2d5b54" font-family="Arial" font-size="14">Overlay • GeoJSON • kiểm tra điểm</text>
+  <text x="408" y="58" fill="white" font-family="Arial" font-size="18" font-weight="700">BẢN ĐỒ NGUY CƠ</text>
+  <path d="M412 165L586 94l150 66 122-74 175 100-68 196-250 74-232-76z" fill="#8ab49c" opacity=".6"/><path d="M397 390C512 302 554 282 651 323s152-25 229-16 164 53 278-30" fill="none" stroke="#82d0ea" stroke-width="16" opacity=".7"/>
+  <path d="M688 161l178 13 70 106-120 100-178-43-36-111z" fill="#f59e0b" fill-opacity=".58" stroke="#fbbf24" stroke-width="4"/><path d="M731 195l82 15 41 64-88 45-58-46z" fill="#dc2626" fill-opacity=".63"/>
+  <rect x="868" y="401" width="278" height="91" rx="14" fill="#102a43" fill-opacity=".91"/><text x="891" y="432" fill="white" font-family="Arial" font-size="15" font-weight="700">AOI mẫu</text><text x="891" y="461" fill="#d9e2ec" font-family="Arial" font-size="14">Suy luận theo pixel · kết quả trực quan</text>
+</svg>

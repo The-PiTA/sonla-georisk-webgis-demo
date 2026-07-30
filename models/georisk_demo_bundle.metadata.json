@@ -1,0 +1,7 @@
+{
+  "model_name": "GeoRisk Demo Bundle",
+  "artifact_scope": "Bộ model đóng gói để trình diễn suy luận WebGIS trên factor pack mẫu.",
+  "feature_set": "Địa hình, thủy văn, địa chất, thổ nhưỡng, sử dụng đất, mưa và lớp bổ trợ.",
+  "publication_note": "Không công bố số liệu huấn luyện, điểm đánh giá hay dữ liệu kiểm kê gốc trong repository này.",
+  "owner": "Nguyễn Hải Nam · PiTA"
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoRisk Sơn La | Giới thiệu dự án</title>
+    <style>
+      :root { color-scheme: dark; --ink:#eaf2f3; --muted:#b8c7cb; --mint:#69d2bd; --orange:#f4b860; --panel:#153342; }
+      * { box-sizing:border-box; } body { margin:0; font-family:Arial, sans-serif; background:#0c202b; color:var(--ink); scroll-snap-type:y mandatory; }
+      section { min-height:100vh; padding:clamp(32px,7vw,104px); display:grid; align-content:center; gap:26px; scroll-snap-align:start; background:radial-gradient(circle at 83% 12%,#1e5a61 0,transparent 28%),#0c202b; }
+      .kicker { color:var(--mint); font-weight:700; letter-spacing:.12em; text-transform:uppercase; } h1 { font-size:clamp(44px,8vw,104px); line-height:.98; margin:0; max-width:1000px; } h2 { font-size:clamp(34px,5vw,70px); margin:0; max-width:980px; } p { color:var(--muted); font-size:clamp(18px,2vw,28px); line-height:1.55; max-width:950px; margin:0; }
+      .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; max-width:1100px; } .card { background:color-mix(in srgb,var(--panel) 90%,black); border:1px solid #316170; border-radius:18px; padding:24px; min-height:154px; } .card b { color:var(--mint); display:block; font-size:20px; margin-bottom:12px; }.flow { display:flex; flex-wrap:wrap; gap:12px; align-items:center; max-width:1100px; }.step { padding:16px 20px; border-radius:12px; background:#173e4b; font-weight:700; }.arrow { color:var(--orange); font-size:28px; }
+      .note { border-left:4px solid var(--orange); padding:12px 18px; background:#1d3b42; max-width:980px; } .footer { color:#7fa2aa; font-size:14px; position:absolute; bottom:28px; right:34px; }
+    </style>
+  </head>
+  <body>
+    <section>
+      <div class="kicker">PiTA · Nguyễn Hải Nam</div>
+      <h1>GeoRisk<br />Sơn La</h1>
+      <p>WebGIS demo biến một model không gian thành thao tác trực quan: chọn vùng cần quan sát, chạy suy luận và hiểu kết quả ngay trên bản đồ.</p>
+      <div class="footer">01 / 04</div>
+    </section>
+    <section>
+      <div class="kicker">Vấn đề</div>
+      <h2>Không dừng ở “một bản đồ nguy cơ tĩnh”.</h2>
+      <div class="grid"><div class="card"><b>Ngữ cảnh</b>Người dùng cần xem đúng vùng đang quan tâm, không chỉ xem toàn bộ một tỉnh.</div><div class="card"><b>Khoảng cách</b>Model raster thường khó sử dụng nếu kết quả không quay lại đúng vị trí địa lý.</div><div class="card"><b>Insight</b>AOI là cầu nối ngắn nhất từ câu hỏi thực địa đến kết quả mô hình.</div></div>
+      <div class="footer">02 / 04</div>
+    </section>
+    <section>
+      <div class="kicker">Pipeline có thể chạy</div>
+      <h2>Từ AOI đến lớp cảnh báo trên bản đồ.</h2>
+      <div class="flow"><div class="step">AOI mẫu / AOI vẽ</div><div class="arrow">→</div><div class="step">Căn chỉnh factor pack</div><div class="arrow">→</div><div class="step">Feature theo pixel</div><div class="arrow">→</div><div class="step">Model bundle</div><div class="arrow">→</div><div class="step">Overlay + GeoJSON</div></div>
+      <p>FastAPI thực hiện suy luận; MapLibre hiển thị lớp kết quả, vùng cảnh báo và chi tiết điểm được bấm.</p>
+      <div class="footer">03 / 04</div>
+    </section>
+    <section>
+      <div class="kicker">Phạm vi portfolio</div>
+      <h2>Chứng minh kỹ thuật, bảo vệ dữ liệu gốc.</h2>
+      <div class="grid"><div class="card"><b>Công khai</b>Code WebGIS, API, model bundle demo, AOI và factor pack nhỏ.</div><div class="card"><b>Không công khai</b>Raw data, inventory gốc, đầu ra nghiên cứu và số liệu đánh giá cũ.</div><div class="card"><b>Thông điệp</b>Giao diện hiển thị kết quả chạy mẫu, không phải cảnh báo thiên tai vận hành.</div></div>
+      <div class="note">Mở ứng dụng local, bấm <b>“Chạy AOI mẫu”</b> và quan sát API sinh overlay cùng vùng cảnh báo trực tiếp trên bản đồ.</div>
+      <div class="footer">04 / 04</div>
+    </section>
+  </body>
+</html>

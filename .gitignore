@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+runtime/
+data_test/output/*
+!data_test/output/.gitkeep
+data_test/external_drop/*
+!data_test/external_drop/.gitkeep
+*.log
+.DS_Store
+
+.env.local
