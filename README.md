@@ -1,37 +1,64 @@
-# GeoRisk Sơn La — WebGIS Demo dự báo nguy cơ sạt lở
+# GeoRisk Sơn La
 
-> Bản trình diễn kỹ thuật của **PiTA (Practical Intelligence for Tangible AI)** · Tác giả: **Nguyễn Hải Nam**
+> WebGIS dự báo nguy cơ sạt lở theo vùng quan tâm, đưa kết quả mô hình trở lại đúng vị trí cần quan sát trên bản đồ.
 
-GeoRisk Sơn La đưa quy trình suy luận không gian vào một giao diện WebGIS: người xem chọn vùng quan tâm (AOI), hệ thống đọc các raster yếu tố mẫu, chạy model đóng gói theo từng pixel và phủ kết quả nguy cơ trở lại bản đồ.
+<p align="center">
+  <img src="docs/images/webgis-toan-tinh-son-la.jpg" alt="Giao diện WebGIS GeoRisk Sơn La quan sát khu vực miền núi Sơn La" width="100%" />
+</p>
 
-## Highlight — kết quả dự báo AOI mẫu
+## Bài toán
 
-[![Bản đồ xác suất nguy cơ sạt lở do model sinh từ factor pack mẫu](docs/images/du-bao-aoi-mau.png)](docs/images/du-bao-aoi-mau.png)
+Ở khu vực miền núi, nguy cơ sạt lở không được quan sát trên một vị trí cố định. Người dùng cần xác định một vùng quan tâm, xem các yếu tố địa hình - môi trường tại vùng đó và nhận kết quả đủ trực quan để tiếp tục kiểm tra thực địa hoặc lập kế hoạch theo dõi.
 
-> **Bấm vào ảnh để xem kích thước đầy đủ.** Đây là raster xác suất được sinh thật từ endpoint `GET /api/demo/prediction` trong lần chạy AOI mẫu; các vùng màu nóng biểu diễn xác suất cao hơn. Ảnh chỉ phục vụ minh hoạ kỹ thuật, không phải cảnh báo vận hành.
+GeoRisk Sơn La xây dựng luồng làm việc này trên WebGIS: chọn vùng trên bản đồ, gọi mô hình dự báo không gian theo từng pixel, phân lớp mức nguy cơ và hiển thị lại overlay cùng vùng cảnh báo. Kết quả được gắn với tọa độ, thay vì tồn tại như một bảng số liệu hoặc bản đồ nguy cơ tĩnh.
 
-<details>
-<summary>Xem minh hoạ giao diện WebGIS</summary>
+## Trải nghiệm sản phẩm
 
-![Giao diện WebGIS](docs/webgis-preview.svg)
+<p align="center">
+  <img src="docs/images/webgis-ket-qua-aoi.jpg" alt="Kết quả dự báo nguy cơ sạt lở cho vùng quan tâm trên GeoRisk Sơn La" width="49%" />
+  <img src="docs/images/webgis-kiem-tra-diem.jpg" alt="Kiểm tra xác suất nguy cơ tại một điểm trên GeoRisk Sơn La" width="49%" />
+</p>
 
-</details>
+| Thao tác | Giá trị nhận được |
+| --- | --- |
+| Chọn AOI mẫu hoặc vẽ vùng quan tâm | Khoanh đúng khu vực cần phân tích trên bản đồ |
+| Chạy dự báo | Sinh overlay xác suất, lớp phân vùng nguy cơ và tóm tắt kết quả cho AOI |
+| Kiểm tra một điểm | Xem xác suất dự báo cùng các yếu tố đầu vào tại vị trí được chọn |
+| Xuất kết quả | Tải GeoJSON vùng cảnh báo và JSON tóm tắt để tiếp tục tích hợp GIS |
 
-## Insight của bài toán
+## Quy trình dự báo không gian
 
-Một bản đồ nguy cơ chỉ hữu ích khi người dùng có thể chuyển từ “xem một lớp bản đồ” sang “đặt câu hỏi trên đúng khu vực cần quan sát”. Vì vậy, sản phẩm tập trung vào vòng lặp ngắn: **chọn AOI → suy luận → nhìn overlay và vùng cảnh báo → kiểm tra một điểm cụ thể**. Đây là cách biến mô hình không gian thành một công cụ có thể giải thích được trong thao tác GIS.
+```text
+AOI mẫu hoặc vùng người dùng vẽ
+            ↓
+Chuẩn hóa ranh giới từ WGS84 sang hệ tọa độ của raster
+            ↓
+Đọc và căn chỉnh 15 lớp raster yếu tố trong factor pack
+            ↓
+Tạo đặc trưng theo ngữ cảnh lân cận cho từng pixel
+            ↓
+GeoRisk Demo Bundle dự báo xác suất sạt lở
+            ↓
+Phân lớp nguy cơ, tạo polygon vùng cảnh báo
+            ↓
+PNG overlay + GeoJSON + JSON tóm tắt → MapLibre WebGIS
+```
 
-## Khả năng có thể thử ngay
+FastAPI đảm nhiệm luồng suy luận và tạo đầu ra bản đồ. MapLibre hiển thị lớp kết quả, hỗ trợ thao tác AOI và cho phép kiểm tra chi tiết theo điểm.
 
-- Bản đồ MapLibre toàn màn hình với nền vệ tinh, topo hoặc đường phố.
-- Nút **Chạy AOI mẫu** thực sự gọi FastAPI và sinh raster overlay/GeoJSON mới.
-- Vẽ AOI hoặc dự báo theo khung nhìn hiện tại.
-- Bấm điểm trên bản đồ để xem xác suất và yếu tố đầu vào.
-- Tải xuống GeoJSON vùng cảnh báo cùng tóm tắt JSON của lần chạy.
+## Thành phần kỹ thuật
 
-## Chạy local
+| Thành phần | Vai trò |
+| --- | --- |
+| MapLibre WebGIS | Hiển thị nền bản đồ, AOI, overlay dự báo và vùng cảnh báo |
+| FastAPI | Cung cấp API suy luận, kiểm tra điểm và xuất kết quả |
+| Raster factor pack | Đại diện các yếu tố không gian đầu vào trong phạm vi dữ liệu mẫu |
+| GeoRisk Demo Bundle | Sinh xác suất nguy cơ cho từng pixel trong vùng được chọn |
+| GeoJSON và PNG overlay | Đóng gói kết quả để trực quan hóa và tích hợp tiếp trong GIS |
 
-Yêu cầu: Python 3.11 khuyến nghị.
+## Chạy ứng dụng
+
+Yêu cầu: Python 3.11 hoặc mới hơn.
 
 ```powershell
 cd Prj\sonla-georisk-webgis-demo
@@ -41,32 +68,39 @@ pip install -r requirements.txt
 .\run_local.ps1
 ```
 
-Mở [http://127.0.0.1:8000](http://127.0.0.1:8000), sau đó chọn **Chạy AOI mẫu**. Lần chạy đầu có thể mất thêm thời gian để nạp model và tạo tệp kết quả trong `data_test/output/`.
+Mở [http://127.0.0.1:8000](http://127.0.0.1:8000), chọn **Chạy AOI mẫu** hoặc vẽ một vùng trên bản đồ để thực hiện suy luận.
 
-Để kiểm tra API tự động:
+Kiểm tra API:
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-## Cấu trúc source
+## Cấu trúc repository
 
 ```text
 sonla-georisk-webgis-demo/
-├── backend/app/             # FastAPI, đọc raster và suy luận
-├── frontend/                # MapLibre WebGIS
-├── models/                  # Model bundle đóng gói phục vụ demo
-├── data_test/input/         # Factor pack và AOI mẫu, kích thước nhỏ
-├── data_test/output/        # Kết quả tạo khi chạy (được gitignore)
-├── docs/                    # Pipeline và slide giới thiệu
-└── tests/                   # Smoke test cho API
+├── backend/app/       # FastAPI, chuẩn hóa AOI, đọc raster và suy luận
+├── frontend/          # Giao diện MapLibre WebGIS
+├── models/            # Model bundle phục vụ chạy demo
+├── data_test/input/   # Factor pack và AOI mẫu có kích thước nhỏ
+├── data_test/output/  # Đầu ra sinh khi chạy, không theo dõi bằng Git
+├── docs/              # Ảnh giao diện, pipeline và slide giới thiệu
+└── tests/             # Kiểm thử smoke test cho API
 ```
 
-## Dữ liệu, model và trách nhiệm sử dụng
+## Dữ liệu và phạm vi sử dụng
 
-- `factor_pack` chỉ là dữ liệu mẫu tối thiểu để tái hiện pipeline; không phải dữ liệu nghiên cứu đầy đủ.
-- Model bundle được giữ để chứng minh luồng suy luận end-to-end. Repository không công bố dữ liệu huấn luyện, inventory gốc, số liệu đánh giá hay các kết quả cũ.
-- Điểm/lớp sạt lở lịch sử không được phát hành trong demo công khai.
-- Kết quả trên giao diện là minh hoạ kỹ thuật, **không phải** cảnh báo thiên tai hay cơ sở ra quyết định thực địa.
+- Repository chỉ phát hành `data_test/input/factor_pack`, là gói dữ liệu mẫu tối thiểu để tái hiện luồng suy luận.
+- Dữ liệu nghiên cứu đầy đủ, dữ liệu kiểm kê sạt lở, số liệu đánh giá và đầu ra gốc không được công khai trong repository.
+- Kết quả trên giao diện là đầu ra của pipeline với dữ liệu mẫu, phục vụ kiểm tra kỹ thuật và trải nghiệm WebGIS.
+- Sản phẩm không thay thế cảnh báo thiên tai chính thức, khảo sát thực địa hoặc quy trình ra quyết định của cơ quan có thẩm quyền.
 
-Xem thêm [pipeline suy luận](docs/pipeline.md) và [slide giới thiệu](docs/slides.html).
+## Tài liệu liên quan
+
+- [Pipeline suy luận WebGIS](docs/pipeline.md)
+- [Slide giới thiệu dự án](docs/slides.html)
+
+---
+
+Phát triển bởi **PiTA Team** - Practical Intelligence for Tangible AI.
